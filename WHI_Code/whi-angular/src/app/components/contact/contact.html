@@ -1,0 +1,74 @@
+<section class="section contact-section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>Let's talk about<br><em>your renovation.</em></h2>
+      <p>
+        Have a project in mind? Contact us to discuss your renovation
+        requirements and arrange the next steps.
+      </p>
+
+      <div class="contact-detail">
+        <span class="detail-label">OUR LOCATION</span>
+        <p>8 Ackland St.<br>Stoney Creek, Ontario<br>L8J 1H7, Canada</p>
+      </div>
+
+      <div class="contact-detail">
+        <span class="detail-label">CALL US</span>
+        <p>
+          <a href="tel:6474097366">647-409-7366</a><br>
+          <a href="tel:6478717366">647-871-7366</a>
+        </p>
+      </div>
+
+      <div class="insured-note">
+        <span>✓</span>
+        <div>
+          <strong>Licensed &amp; Fully Insured</strong>
+          <p>Committed to professional service and quality workmanship.</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" ngNativeValidate [formGroup]="form" (ngSubmit)="submit()">
+      <p class="eyebrow">START A CONVERSATION</p>
+      <h3>Request a Quote</h3>
+      <p class="form-intro">Tell us a little about your project.</p>
+
+      <div class="form-row">
+        <div>
+          <label for="name">Your Name *</label>
+          <input id="name" formControlName="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="phone">Phone Number *</label>
+          <input id="phone" formControlName="phone" type="tel" autocomplete="tel" required>
+        </div>
+      </div>
+
+      <label for="email">Email Address</label>
+      <input id="email" formControlName="email" type="email" autocomplete="email">
+
+      <label for="service">Service Needed *</label>
+      <select id="service" formControlName="service" required>
+        <option value="">Choose a service</option>
+        @for (option of serviceOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+
+      <label for="message">Project Details</label>
+      <textarea
+        id="message"
+        formControlName="message"
+        rows="4"
+        placeholder="Tell us about your renovation..."
+      ></textarea>
+
+      <button class="button button-navy form-submit" type="submit">
+        Prepare Quote Request ↗
+      </button>
+      <p class="form-status" aria-live="polite">{{ status() }}</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+<section class="process-section">
+  <div class="container process-grid">
+    <div>
+      <p class="eyebrow light-eyebrow">A STRAIGHTFORWARD PROCESS</p>
+      <h2>Your project.<br><em>Our commitment.</em></h2>
+      <p>
+        Every renovation starts with understanding your ideas.
+        We work to provide clear communication, dependable service,
+        and attention to detail from start to finish.
+      </p>
+      <a class="button button-gold" href="#contact">Let's Talk About Your Project ↗</a>
+    </div>
+
+    <div class="process-steps">
+      @for (step of steps; track step.number) {
+        <article>
+          <span>{{ step.number }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

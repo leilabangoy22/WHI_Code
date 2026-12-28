@@ -1,0 +1,56 @@
+<section class="section projects-section" id="projects">
+  <div class="container">
+    <div class="section-heading project-heading">
+      <div>
+        <p class="eyebrow">OUR WORK</p>
+        <h2>Projects built<br><em>with care.</em></h2>
+        <p class="section-intro">
+          Explore our renovation work and discover ideas for your own space.
+        </p>
+      </div>
+      <a class="button button-navy" href="#contact">Plan Your Renovation ↗</a>
+    </div>
+
+    <div class="project-filters" aria-label="Filter projects">
+      @for (filter of filters; track filter.value) {
+        <button
+          class="filter"
+          type="button"
+          [class.active]="activeFilter() === filter.value"
+          (click)="setFilter(filter.value)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div class="project-grid">
+      @for (project of visibleProjects(); track project.image; let i = $index) {
+        <button
+          class="project-card"
+          type="button"
+          [attr.aria-label]="'View ' + project.title"
+          (click)="open(i)"
+        >
+          <div class="project-image-wrap">
+            <img [src]="project.image" [alt]="project.title" loading="lazy" decoding="async">
+          </div>
+          <div class="project-info">
+            <div>
+              <small>{{ project.label }}</small>
+              <strong>{{ project.title }}</strong>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<app-lightbox
+  [projects]="visibleProjects()"
+  [index]="lightboxIndex()"
+  (closed)="close()"
+  (navigate)="show($event)"
+/>
