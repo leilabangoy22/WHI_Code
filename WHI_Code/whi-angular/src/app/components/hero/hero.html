@@ -1,27 +1,30 @@
 <section class="hero">
-  <img
-    class="hero-image"
-    src="assets/whi-pic8.png"
-    alt="Interior renovation project by Wang Home Renovations"
-    fetchpriority="high"
-  >
+  <img class="hero-image" [src]="image().src" [alt]="image().alt" fetchpriority="high" />
   <div class="hero-overlay"></div>
 
   <div class="container hero-content">
-    <p class="eyebrow light-eyebrow">WANG HOME RENOVATIONS INC.</p>
-    <h1>Renovate your home.<br>Build a <em>better space.</em></h1>
-    <p class="hero-text">
-      Thoughtful renovations. Quality craftsmanship.
-      Spaces designed around your needs, your lifestyle, and your vision.
-    </p>
+    <app-section-title [heading]="heading()" [level]="1" light />
+    @if (text()) {
+      <p class="hero-text">{{ text() }}</p>
+    }
 
-    <div class="hero-actions">
-      <a class="button button-gold" href="#contact">Start Your Project ↗</a>
-      <a class="text-link light-link" href="#projects">Explore Our Projects <span>→</span></a>
-    </div>
+    @if (primaryCta() || secondaryCta()) {
+      <div class="hero-actions">
+        @if (primaryCta(); as primary) {
+          <app-cta-link [cta]="primary" defaultVariant="gold" />
+        }
+        @if (secondaryCta(); as secondary) {
+          <app-cta-link [cta]="secondary" defaultVariant="light" />
+        }
+      </div>
+    }
 
-    <div class="hero-note">Residential &amp; Commercial Renovations</div>
+    @if (note()) {
+      <div class="hero-note">{{ note() }}</div>
+    }
   </div>
 
-  <span class="hero-side-label">BUILT WITH CARE · STONEY CREEK, ONTARIO</span>
+  @if (sideLabel()) {
+    <span class="hero-side-label">{{ sideLabel() }}</span>
+  }
 </section>

@@ -10,16 +10,19 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { Project } from '../projects/project.model';
+import { GalleryItem } from '../../models/content.models';
 
+/** Fullscreen image viewer for any list of gallery items. */
 @Component({
   selector: 'app-lightbox',
   templateUrl: './lightbox.html',
 })
 export class Lightbox {
-  readonly projects = input.required<Project[]>();
-  /** Index of the project to show; null means the lightbox is closed. */
+  readonly items = input.required<GalleryItem[]>();
+  /** Index of the item to show; null means the lightbox is closed. */
   readonly index = input<number | null>(null);
+  /** Noun used in the counter and aria labels, e.g. "project". */
+  readonly itemLabel = input('image');
 
   readonly closed = output<void>();
   readonly navigate = output<number>();
@@ -28,14 +31,14 @@ export class Lightbox {
   private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
 
   protected readonly isOpen = computed(() => this.index() !== null);
-  protected readonly project = computed(() => {
+  protected readonly item = computed(() => {
     const i = this.index();
-    return i === null ? null : this.projects()[i] ?? null;
+    return i === null ? null : (this.items()[i] ?? null);
   });
   protected readonly counter = computed(() => {
     const i = this.index() ?? 0;
     const pad = (n: number) => String(n).padStart(2, '0');
-    return `PROJECT ${pad(i + 1)} / ${pad(this.projects().length)}`;
+    return `${this.itemLabel().toUpperCase()} ${pad(i + 1)} / ${pad(this.items().length)}`;
   });
 
   constructor() {

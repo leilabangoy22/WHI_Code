@@ -1,58 +1,70 @@
-<section class="section contact-section" id="contact">
+<section class="section contact-section" [id]="sectionId()">
   <div class="container contact-grid">
     <div class="contact-copy">
-      <p class="eyebrow">GET IN TOUCH</p>
-      <h2>Let's talk about<br><em>your renovation.</em></h2>
-      <p>
-        Have a project in mind? Contact us to discuss your renovation
-        requirements and arrange the next steps.
-      </p>
+      <app-section-title [heading]="heading()" />
+      @if (intro()) {
+        <p>{{ intro() }}</p>
+      }
 
       <div class="contact-detail">
-        <span class="detail-label">OUR LOCATION</span>
-        <p>8 Ackland St.<br>Stoney Creek, Ontario<br>L8J 1H7, Canada</p>
-      </div>
-
-      <div class="contact-detail">
-        <span class="detail-label">CALL US</span>
+        <span class="detail-label">{{ locationLabel() }}</span>
         <p>
-          <a href="tel:6474097366">647-409-7366</a><br>
-          <a href="tel:6478717366">647-871-7366</a>
+          @for (line of site.address; track $index) {
+            {{ line }}
+            @if (!$last) {
+              <br />
+            }
+          }
         </p>
       </div>
 
-      <div class="insured-note">
-        <span>✓</span>
-        <div>
-          <strong>Licensed &amp; Fully Insured</strong>
-          <p>Committed to professional service and quality workmanship.</p>
-        </div>
+      <div class="contact-detail">
+        <span class="detail-label">{{ phoneLabel() }}</span>
+        <p>
+          @for (phone of site.phones; track phone) {
+            <a [href]="phone | telHref">{{ phone }}</a>
+            @if (!$last) {
+              <br />
+            }
+          }
+        </p>
       </div>
+
+      @if (assurance(); as note) {
+        <div class="insured-note">
+          <span>✓</span>
+          <div>
+            <strong>{{ note.title }}</strong>
+            <p>{{ note.text }}</p>
+          </div>
+        </div>
+      }
     </div>
 
     <form class="contact-form" ngNativeValidate [formGroup]="form" (ngSubmit)="submit()">
-      <p class="eyebrow">START A CONVERSATION</p>
-      <h3>Request a Quote</h3>
-      <p class="form-intro">Tell us a little about your project.</p>
+      <app-section-title [heading]="formHeading()" [level]="3" />
+      @if (formIntro()) {
+        <p class="form-intro">{{ formIntro() }}</p>
+      }
 
       <div class="form-row">
         <div>
           <label for="name">Your Name *</label>
-          <input id="name" formControlName="name" autocomplete="name" required>
+          <input id="name" formControlName="name" autocomplete="name" required />
         </div>
         <div>
           <label for="phone">Phone Number *</label>
-          <input id="phone" formControlName="phone" type="tel" autocomplete="tel" required>
+          <input id="phone" formControlName="phone" type="tel" autocomplete="tel" required />
         </div>
       </div>
 
       <label for="email">Email Address</label>
-      <input id="email" formControlName="email" type="email" autocomplete="email">
+      <input id="email" formControlName="email" type="email" autocomplete="email" />
 
       <label for="service">Service Needed *</label>
       <select id="service" formControlName="service" required>
         <option value="">Choose a service</option>
-        @for (option of serviceOptions; track option) {
+        @for (option of serviceOptions(); track option) {
           <option [value]="option">{{ option }}</option>
         }
       </select>
@@ -62,11 +74,11 @@
         id="message"
         formControlName="message"
         rows="4"
-        placeholder="Tell us about your renovation..."
+        [placeholder]="messagePlaceholder()"
       ></textarea>
 
       <button class="button button-navy form-submit" type="submit">
-        Prepare Quote Request ↗
+        {{ submitLabel() }}
       </button>
       <p class="form-status" aria-live="polite">{{ status() }}</p>
     </form>

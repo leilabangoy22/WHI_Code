@@ -1,40 +1,42 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <img src="assets/whi-logo1.png" alt="WHRI logo" loading="lazy">
+      <img [src]="site.footerLogo.src" [alt]="site.footerLogo.alt" loading="lazy" />
+      @if (description()) {
+        <p>{{ description() }}</p>
+      }
+      @if (badge()) {
+        <span class="footer-insured">{{ badge() }}</span>
+      }
+    </div>
+
+    @for (column of columns(); track column.title) {
+      <div class="footer-column">
+        <h3>{{ column.title }}</h3>
+        @for (link of column.links; track $index) {
+          <a [href]="link.href">{{ link.label }}</a>
+        }
+      </div>
+    }
+
+    <div class="footer-column">
+      <h3>{{ contactTitle() }}</h3>
       <p>
-        Renovation solutions shaped around your space,
-        your needs, and your vision.
+        @for (line of site.address; track $index) {
+          {{ line }}
+          @if (!$last) {
+            <br />
+          }
+        }
       </p>
-      <span class="footer-insured">LICENSED &amp; FULLY INSURED</span>
-    </div>
-
-    <div class="footer-column">
-      <h3>Explore</h3>
-      <a href="#about">About Us</a>
-      <a href="#services">Our Services</a>
-      <a href="#projects">Our Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <div class="footer-column">
-      <h3>Our Services</h3>
-      <a href="#services">Kitchens &amp; Bathrooms</a>
-      <a href="#services">Basements &amp; Additions</a>
-      <a href="#services">Flooring &amp; Painting</a>
-      <a href="#services">Foundations &amp; Contracting</a>
-    </div>
-
-    <div class="footer-column">
-      <h3>Get in Touch</h3>
-      <p>8 Ackland St.<br>Stoney Creek, Ontario<br>L8J 1H7, Canada</p>
-      <a href="tel:6474097366">647-409-7366</a>
-      <a href="tel:6478717366">647-871-7366</a>
+      @for (phone of site.phones; track phone) {
+        <a [href]="phone | telHref">{{ phone }}</a>
+      }
     </div>
   </div>
 
   <div class="container footer-bottom">
-    <span>© {{ year }} Wang Home Renovations Inc.</span>
-    <a href="#home">Back to Top ↑</a>
+    <span>© {{ year }} {{ site.name }}</span>
+    <a [href]="backToTopHref()">Back to Top ↑</a>
   </div>
 </footer>

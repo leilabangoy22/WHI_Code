@@ -1,13 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { TrustItem } from '../../shared/models/content.models';
 
 @Component({
   selector: 'app-trust-band',
   templateUrl: './trust-band.html',
 })
 export class TrustBand {
-  protected readonly items = [
-    { icon: '◇', label: 'Quality Workmanship' },
-    { icon: '⌂', label: 'Residential & Commercial' },
-    { icon: '✓', label: 'Licensed & Fully Insured' },
-  ];
+  readonly items = input.required<TrustItem[]>();
 }

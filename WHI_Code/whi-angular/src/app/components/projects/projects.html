@@ -1,28 +1,31 @@
-<section class="section projects-section" id="projects">
+<section class="section projects-section" [id]="sectionId()">
   <div class="container">
     <div class="section-heading project-heading">
       <div>
-        <p class="eyebrow">OUR WORK</p>
-        <h2>Projects built<br><em>with care.</em></h2>
-        <p class="section-intro">
-          Explore our renovation work and discover ideas for your own space.
-        </p>
+        <app-section-title [heading]="heading()" />
+        @if (intro()) {
+          <p class="section-intro">{{ intro() }}</p>
+        }
       </div>
-      <a class="button button-navy" href="#contact">Plan Your Renovation ↗</a>
-    </div>
-
-    <div class="project-filters" aria-label="Filter projects">
-      @for (filter of filters; track filter.value) {
-        <button
-          class="filter"
-          type="button"
-          [class.active]="activeFilter() === filter.value"
-          (click)="setFilter(filter.value)"
-        >
-          {{ filter.label }}
-        </button>
+      @if (cta(); as action) {
+        <app-cta-link [cta]="action" defaultVariant="navy" />
       }
     </div>
+
+    @if (filters().length) {
+      <div class="project-filters" aria-label="Filter projects">
+        @for (filter of filters(); track filter.value) {
+          <button
+            class="filter"
+            type="button"
+            [class.active]="activeFilter() === filter.value"
+            (click)="setFilter(filter.value)"
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+    }
 
     <div class="project-grid">
       @for (project of visibleProjects(); track project.image; let i = $index) {
@@ -33,7 +36,7 @@
           (click)="open(i)"
         >
           <div class="project-image-wrap">
-            <img [src]="project.image" [alt]="project.title" loading="lazy" decoding="async">
+            <img [src]="project.image" [alt]="project.title" loading="lazy" decoding="async" />
           </div>
           <div class="project-info">
             <div>
@@ -49,8 +52,9 @@
 </section>
 
 <app-lightbox
-  [projects]="visibleProjects()"
+  [items]="visibleProjects()"
   [index]="lightboxIndex()"
+  [itemLabel]="itemLabel()"
   (closed)="close()"
   (navigate)="show($event)"
 />

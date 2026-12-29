@@ -10,6 +10,7 @@ import { Process } from '../../components/process/process';
 import { QuoteBanner } from '../../components/quote-banner/quote-banner';
 import { Contact } from '../../components/contact/contact';
 import { SiteFooter } from '../../components/site-footer/site-footer';
+import { HOME_CONTENT } from '../../content/home.content';
 
 @Component({
   selector: 'app-home',
@@ -28,4 +29,6 @@ import { SiteFooter } from '../../components/site-footer/site-footer';
   ],
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home {
+  protected readonly content = HOME_CONTENT;
+}

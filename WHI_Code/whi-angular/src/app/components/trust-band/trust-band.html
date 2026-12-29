@@ -1,12 +1,13 @@
 <section class="trust-band">
   <div class="container trust-grid">
-    <div class="trust-item">
-      <span class="trust-number">17<span>+</span></span>
-      <span>Years of Experience</span>
-    </div>
-    @for (item of items; track item.label) {
+    @for (item of items(); track item.label) {
       <div class="trust-item">
-        <span class="trust-icon">{{ item.icon }}</span>
+        @if (item.value) {
+          <!-- prettier-ignore -->
+          <span class="trust-number">{{ item.value }}@if (item.suffix) {<span>{{ item.suffix }}</span>}</span>
+        } @else {
+          <span class="trust-icon">{{ item.icon }}</span>
+        }
         <span>{{ item.label }}</span>
       </div>
     }

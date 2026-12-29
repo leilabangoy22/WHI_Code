@@ -1,15 +1,67 @@
 <app-top-strip />
-<app-site-header />
+<app-site-header [links]="content.header.links" [cta]="content.header.cta" />
 
 <main>
-  <app-hero />
-  <app-trust-band />
-  <app-about />
-  <app-services />
-  <app-projects />
-  <app-process />
-  <app-quote-banner />
-  <app-contact />
+  <app-hero
+    [heading]="content.hero.heading"
+    [image]="content.hero.image"
+    [text]="content.hero.text"
+    [primaryCta]="content.hero.primaryCta"
+    [secondaryCta]="content.hero.secondaryCta"
+    [note]="content.hero.note"
+    [sideLabel]="content.hero.sideLabel"
+  />
+
+  <app-trust-band [items]="content.trust" />
+
+  <app-about
+    [heading]="content.about.heading"
+    [image]="content.about.image"
+    [stat]="content.about.stat"
+    [caption]="content.about.caption"
+    [paragraphs]="content.about.paragraphs"
+    [cta]="content.about.cta"
+  />
+
+  <app-services
+    [heading]="content.services.heading"
+    [intro]="content.services.intro"
+    [services]="content.services.items"
+    [link]="content.services.link"
+  />
+
+  <app-projects
+    [heading]="content.projects.heading"
+    [intro]="content.projects.intro"
+    [cta]="content.projects.cta"
+    [filters]="content.projects.filters"
+    [projects]="content.projects.items"
+  />
+
+  <app-process
+    [heading]="content.process.heading"
+    [intro]="content.process.intro"
+    [cta]="content.process.cta"
+    [steps]="content.process.steps"
+  />
+
+  <app-quote-banner [heading]="content.quoteBanner.heading" [cta]="content.quoteBanner.cta" />
+
+  <app-contact
+    [heading]="content.contact.heading"
+    [intro]="content.contact.intro"
+    [assurance]="content.contact.assurance"
+    [formHeading]="content.contact.formHeading"
+    [formIntro]="content.contact.formIntro"
+    [serviceOptions]="content.contact.serviceOptions"
+    [messagePlaceholder]="content.contact.messagePlaceholder"
+    [emailSubject]="content.contact.emailSubject"
+    [emailIntro]="content.contact.emailIntro"
+  />
 </main>
 
-<app-site-footer />
+<app-site-footer
+  [description]="content.footer.description"
+  [badge]="content.footer.badge"
+  [columns]="content.footer.columns"
+/>

@@ -1,42 +1,17 @@
-import { Component } from '@angular/core';
-
-interface Service {
-  number: string;
-  symbol: string;
-  title: string;
-  description: string;
-}
+import { Component, input } from '@angular/core';
+import { Heading, NavLink, ServiceItem } from '../../shared/models/content.models';
+import { SectionTitle } from '../../shared/ui/section-title/section-title';
 
 @Component({
   selector: 'app-services',
+  imports: [SectionTitle],
   templateUrl: './services.html',
 })
 export class Services {
-  protected readonly services: Service[] = [
-    {
-      number: '01',
-      symbol: '⌂',
-      title: 'Kitchens & Bathrooms',
-      description: 'Make everyday spaces more practical, welcoming, and beautifully finished.',
-    },
-    {
-      number: '02',
-      symbol: '▧',
-      title: 'Basements & Additions',
-      description: 'Make more room for living with thoughtful layouts and functional spaces.',
-    },
-    {
-      number: '03',
-      symbol: '◇',
-      title: 'Flooring & Painting',
-      description: 'Refresh your interiors with carefully finished surfaces and details.',
-    },
-    {
-      number: '04',
-      symbol: '⌘',
-      title: 'Foundations & Contracting',
-      description:
-        'Demolition, underpinning, drywall, footing, foundation, and general contracting.',
-    },
-  ];
+  readonly sectionId = input('services');
+  readonly heading = input.required<Heading>();
+  readonly intro = input('');
+  readonly services = input.required<ServiceItem[]>();
+  /** Link shown on every service card; pass null to hide it. */
+  readonly link = input<NavLink | null>({ label: 'Discuss your project ↗', href: '#contact' });
 }

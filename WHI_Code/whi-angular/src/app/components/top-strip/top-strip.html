@@ -1,10 +1,13 @@
 <div class="top-strip">
   <div class="top-inner">
-    <span>Stoney Creek, Ontario, Canada</span>
+    <span>{{ site.location }}</span>
     <div class="top-phones">
-      <a href="tel:6474097366">647-409-7366</a>
-      <span class="separator">|</span>
-      <a href="tel:6478717366">647-871-7366</a>
+      @for (phone of site.phones; track phone) {
+        @if (!$first) {
+          <span class="separator">|</span>
+        }
+        <a [href]="phone | telHref">{{ phone }}</a>
+      }
     </div>
   </div>
 </div>

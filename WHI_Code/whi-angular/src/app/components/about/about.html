@@ -1,52 +1,47 @@
-<section class="section about-section" id="about">
+<section class="section about-section" [id]="sectionId()">
   <div class="container about-grid">
     <div class="about-visual">
       <div class="about-photo-frame">
-        <img src="assets/whi-pic4.png" alt="Renovated interior with custom archway" loading="lazy">
+        <img [src]="image().src" [alt]="image().alt" loading="lazy" />
       </div>
-      <div class="experience-card">
-        <strong>17</strong>
-        <span>Years of<br>Experience</span>
-      </div>
-      <p class="image-caption">CRAFTSMANSHIP · QUALITY · CARE</p>
+      @if (stat(); as s) {
+        <div class="experience-card">
+          <strong>{{ s.value }}</strong>
+          <span>
+            @for (line of s.lines; track $index) {
+              {{ line }}
+              @if (!$last) {
+                <br />
+              }
+            }
+          </span>
+        </div>
+      }
+      @if (caption()) {
+        <p class="image-caption">{{ caption() }}</p>
+      }
     </div>
 
     <div class="about-copy">
-      <p class="eyebrow">GET TO KNOW US</p>
-      <h2>Trusted renovation experts.<br><em>Built around you.</em></h2>
+      <app-section-title [heading]="heading()" />
 
-      <p>
-        Wang Home Renovations Inc. is a renovation and construction
-        company based in Stoney Creek, Ontario, Canada, with 17 years
-        of industry experience.
-      </p>
-      <p>
-        We specialize in residential and commercial renovation projects,
-        providing quality workmanship, professional project management,
-        and reliable renovation solutions tailored to our clients' needs.
-      </p>
-      <p>
-        From kitchen and bathroom renovations to basement finishing,
-        home additions, flooring, painting, drywall, general contracting,
-        underpinning, demolition, footing, and foundation work, we help
-        make your renovation goals a reality.
-      </p>
-      <p>
-        We believe every space has the potential to become something
-        exceptional. Our commitment is to create functional, beautiful,
-        and comfortable environments while maintaining high standards
-        of quality and attention to detail.
-      </p>
+      @for (paragraph of paragraphs(); track $index) {
+        <p>{{ paragraph }}</p>
+      }
 
-      <a class="text-link dark-link" href="#services">Discover Our Services <span>→</span></a>
+      @if (cta(); as action) {
+        <app-cta-link [cta]="action" defaultVariant="dark" />
+      }
 
-      <div class="signature-line">
-        <span class="signature-mark">W</span>
-        <div>
-          <strong>WANG HOME RENOVATIONS INC.</strong>
-          <small>INC. · BUILT WITH CARE</small>
+      @if (showSignature()) {
+        <div class="signature-line">
+          <span class="signature-mark">{{ site.monogram }}</span>
+          <div>
+            <strong>{{ site.name | uppercase }}</strong>
+            <small>{{ site.tagline }}</small>
+          </div>
         </div>
-      </div>
+      }
     </div>
   </div>
 </section>

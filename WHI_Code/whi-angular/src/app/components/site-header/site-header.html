@@ -1,10 +1,10 @@
 <header class="site-header">
   <div class="nav-wrap">
-    <a class="brand" href="#home" aria-label="Wang Home Renovations home">
-      <img class="header-logo" src="assets/whi-logo2.png" alt="WHRI logo">
+    <a class="brand" [href]="homeHref()" [attr.aria-label]="site.name + ' home'">
+      <img class="header-logo" [src]="site.logo.src" [alt]="site.logo.alt" />
       <span class="brand-copy">
-        <strong>WANG HOME RENOVATIONS</strong>
-        <small>INC. · BUILT WITH CARE</small>
+        <strong>{{ site.shortName }}</strong>
+        <small>{{ site.tagline }}</small>
       </span>
     </a>
 
@@ -21,11 +21,12 @@
     </button>
 
     <nav #nav class="main-nav" id="mainNav" [class.open]="menuOpen()">
-      <a href="#home" (click)="closeMenu()">Home</a>
-      <a href="#about" (click)="closeMenu()">About</a>
-      <a href="#services" (click)="closeMenu()">Services</a>
-      <a href="#projects" (click)="closeMenu()">Projects</a>
-      <a class="nav-cta" href="#contact" (click)="closeMenu()">Get a Quote ↗</a>
+      @for (link of links(); track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      }
+      @if (cta(); as action) {
+        <a class="nav-cta" [href]="action.href" (click)="closeMenu()">{{ action.label }}</a>
+      }
     </nav>
   </div>
 </header>

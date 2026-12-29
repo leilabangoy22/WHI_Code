@@ -1,9 +1,10 @@
 <section class="quote-banner">
   <div class="container quote-inner">
     <div>
-      <p class="eyebrow">YOUR NEXT PROJECT STARTS HERE</p>
-      <h2>Ready to transform<br><em>your space?</em></h2>
+      <app-section-title [heading]="heading()" />
     </div>
-    <a class="button button-gold" href="#contact">Request a Quote ↗</a>
+    @if (cta(); as action) {
+      <app-cta-link [cta]="action" defaultVariant="gold" />
+    }
   </div>
 </section>

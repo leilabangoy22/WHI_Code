@@ -1,24 +1,34 @@
-import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Heading, Highlight } from '../../shared/models/content.models';
+import { TelHrefPipe } from '../../shared/pipes/tel-href.pipe';
+import { SITE_INFO } from '../../shared/site-info';
+import { SectionTitle } from '../../shared/ui/section-title/section-title';
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SectionTitle, TelHrefPipe],
   templateUrl: './contact.html',
 })
 export class Contact {
-  private readonly document = inject(DOCUMENT);
+  readonly sectionId = input('contact');
+  readonly heading = input.required<Heading>();
+  readonly intro = input('');
+  readonly locationLabel = input('OUR LOCATION');
+  readonly phoneLabel = input('CALL US');
+  readonly assurance = input<Highlight>();
 
-  protected readonly serviceOptions = [
-    'Kitchens & Bathrooms',
-    'Basements & Additions',
-    'Flooring & Painting',
-    'Drywall & General Contracting',
-    'Underpinning, Demolition & Foundations',
-    'Residential Renovation',
-    'Commercial Renovation',
-    'Other',
-  ];
+  readonly formHeading = input<Heading>({ eyebrow: 'START A CONVERSATION', title: 'Request a Quote' });
+  readonly formIntro = input('');
+  readonly serviceOptions = input.required<string[]>();
+  readonly messagePlaceholder = input('Tell us about your project...');
+  readonly submitLabel = input('Prepare Quote Request ↗');
+  /** Subject prefix of the generated email; the chosen service is appended. */
+  readonly emailSubject = input('Quote request');
+  readonly emailIntro = input('I would like to request a quote.');
+
+  protected readonly site = inject(SITE_INFO);
+  private readonly document = inject(DOCUMENT);
 
   protected readonly form = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: Validators.required }),
@@ -43,10 +53,10 @@ export class Contact {
       return;
     }
 
-    const subject = encodeURIComponent(`Renovation quote request - ${service}`);
+    const subject = encodeURIComponent(`${this.emailSubject()} - ${service}`);
     const body = encodeURIComponent(
-      `Hello Wang Home Renovations Inc.,\n\n` +
-        `I would like to request a renovation quote.\n\n` +
+      `Hello ${this.site.name},\n\n` +
+        `${this.emailIntro()}\n\n` +
         `Name: ${name}\n` +
         `Phone: ${phone}\n` +
         `Email: ${email || 'Not provided'}\n` +
@@ -55,10 +65,13 @@ export class Contact {
         `Thank you.`,
     );
 
+    const recipient = this.site.email ?? '';
     this.status.set(
-      "Your email application will open. Please enter the company's email address before sending.",
+      recipient
+        ? 'Your email application will open with your quote request.'
+        : "Your email application will open. Please enter the company's email address before sending.",
     );
 
-    this.document.location.href = `mailto:?subject=${subject}&body=${body}`;
+    this.document.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
   }
 }

@@ -1,25 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Cta, Heading, ProcessStep } from '../../shared/models/content.models';
+import { CtaLink } from '../../shared/ui/cta-link/cta-link';
+import { SectionTitle } from '../../shared/ui/section-title/section-title';
 
 @Component({
   selector: 'app-process',
+  imports: [SectionTitle, CtaLink],
   templateUrl: './process.html',
 })
 export class Process {
-  protected readonly steps = [
-    {
-      number: '01',
-      title: 'Share Your Vision',
-      text: 'Tell us about your space, your goals, and what you want to achieve.',
-    },
-    {
-      number: '02',
-      title: 'Plan the Work',
-      text: 'Discuss your renovation needs, priorities, and project requirements.',
-    },
-    {
-      number: '03',
-      title: 'Bring It to Life',
-      text: 'Move forward with care, quality workmanship, and professional project management.',
-    },
-  ];
+  readonly heading = input.required<Heading>();
+  readonly intro = input('');
+  readonly cta = input<Cta>();
+  readonly steps = input.required<ProcessStep[]>();
 }

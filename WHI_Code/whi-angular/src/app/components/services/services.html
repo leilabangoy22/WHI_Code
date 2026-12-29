@@ -1,24 +1,24 @@
-<section class="section services-section" id="services">
+<section class="section services-section" [id]="sectionId()">
   <div class="container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">WHAT WE DO</p>
-        <h2>Renovation services<br><em>for every space.</em></h2>
+        <app-section-title [heading]="heading()" />
       </div>
-      <p class="section-intro">
-        From refreshing a single room to transforming an entire property,
-        we provide renovation solutions built around your needs.
-      </p>
+      @if (intro()) {
+        <p class="section-intro">{{ intro() }}</p>
+      }
     </div>
 
     <div class="services-grid">
-      @for (service of services; track service.number) {
+      @for (service of services(); track service.number) {
         <article class="service-card">
           <span class="service-number">{{ service.number }}</span>
           <div class="service-symbol">{{ service.symbol }}</div>
           <h3>{{ service.title }}</h3>
           <p>{{ service.description }}</p>
-          <a href="#contact">Discuss your project ↗</a>
+          @if (link(); as cardLink) {
+            <a [href]="cardLink.href">{{ cardLink.label }}</a>
+          }
         </article>
       }
     </div>
