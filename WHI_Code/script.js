@@ -1,366 +1,474 @@
+const EMAILJS_PUBLIC_KEY = "iXx2FZJc4ckQLFkRW";
+const EMAILJS_SERVICE_ID = "service_3hrzc1w";
+const EMAILJS_TEMPLATE_ID = "template_61q5pka";
+
+// Initialize EmailJS
+if (typeof emailjs !== "undefined") {
+    emailjs.init({
+        publicKey: EMAILJS_PUBLIC_KEY
+    });
+}
+
+// Mobile Navigation
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
 if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.addEventListener("click", () => {
+        mainNav.classList.toggle("active");
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation" : "Open navigation"
-    );
-  });
-
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+        const isOpen = mainNav.classList.contains("active");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
-  });
 
-  document.addEventListener("click", (event) => {
-    if (
-      !mainNav.contains(event.target) &&
-      !menuToggle.contains(event.target)
-    ) {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-  });
+    mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            mainNav.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
 }
 
-const year = document.getElementById("year");
+// Footer Year
+const yearElement = document.getElementById("year");
 
-if (year) {
-  year.textContent = new Date().getFullYear();
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
 }
 
-function setImageFallback(img, stem) {
-  const candidates = [
-    `assets/${stem}.png`,
-    `assets/${stem}.png.png`,
-    `assets/${stem.replace(/-/g, " ")}.png`,
-    `assets/${stem.replace(/-/g, " ")}.png.png`
-  ];
-
-  let index = 0;
-
-  img.onerror = () => {
-    index++;
-
-    if (index < candidates.length) {
-      img.src = candidates[index];
-    }
-  };
-
-  img.src = candidates[0];
-}
-
-document.querySelectorAll("img[data-file]").forEach((img) => {
-  setImageFallback(img, img.dataset.file);
-});
+// Project Gallery
+const projectGrid = document.getElementById("projectGrid");
 
 const projects = [
-  {
-    image: "whi-pic1",
-    title: "Fireplace Feature",
-    category: "details",
-    label: "RENOVATION PROJECTS"
-  },
-  {
-    image: "whi-pic2",
-    title: "Open Living Area",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic3",
-    title: "Home Theatre",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic4",
-    title: "Archway Renovation",
-    category: "details",
-    label: "RENOVATION PROJECTS"
-  },
-  {
-    image: "whi-pic5",
-    title: "Dining & Lounge",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic6",
-    title: "Bright Interior",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic7",
-    title: "Framing & Structure",
-    category: "details",
-    label: "RENOVATION PROJECTS"
-  },
-  {
-    image: "whi-pic8",
-    title: "Living Room Renovation",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic9",
-    title: "Floor Preparation",
-    category: "details",
-    label: "RENOVATION PROJECTS"
-  },
-  {
-    image: "whi-pic10",
-    title: "Custom Bar Area",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic11",
-    title: "Structural Support",
-    category: "details",
-    label: "RENOVATION PROJECTS"
-  },
-  {
-    image: "whi-pic12",
-    title: "Theatre & Bar Lounge",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic13",
-    title: "Kitchen Area",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic14",
-    title: "Living Room",
-    category: "living",
-    label: "LIVING SPACES"
-  },
-  {
-    image: "whi-pic15",
-    title: "Bathroom Renovation",
-    category: "details",
-    label: "RENOVATION PROJECTS"
-  }
+    {
+        title: "Kitchen Renovation",
+        category: "kitchen",
+        image: "whi-pic1"
+    },
+    {
+        title: "Modern Kitchen",
+        category: "kitchen",
+        image: "whi-pic2"
+    },
+    {
+        title: "Bathroom Renovation",
+        category: "bathroom",
+        image: "whi-pic3"
+    },
+    {
+        title: "Modern Bathroom",
+        category: "bathroom",
+        image: "whi-pic4"
+    },
+    {
+        title: "Basement Finishing",
+        category: "basement",
+        image: "whi-pic5"
+    },
+    {
+        title: "Finished Basement",
+        category: "basement",
+        image: "whi-pic6"
+    },
+    {
+        title: "Home Renovation",
+        category: "renovation",
+        image: "whi-pic7"
+    },
+    {
+        title: "Interior Renovation",
+        category: "renovation",
+        image: "whi-pic8"
+    },
+    {
+        title: "Flooring Project",
+        category: "flooring",
+        image: "whi-pic9"
+    },
+    {
+        title: "Interior Finishing",
+        category: "renovation",
+        image: "whi-pic10"
+    },
+    {
+        title: "Home Improvement",
+        category: "renovation",
+        image: "whi-pic11"
+    },
+    {
+        title: "Foundation Work",
+        category: "construction",
+        image: "whi-pic12"
+    },
+    {
+        title: "Construction Project",
+        category: "construction",
+        image: "whi-pic13"
+    },
+    {
+        title: "Home Addition",
+        category: "renovation",
+        image: "whi-pic14"
+    },
+    {
+        title: "Completed Renovation",
+        category: "renovation",
+        image: "whi-pic15"
+    }
 ];
 
-const projectGrid = document.getElementById("projectGrid");
-const filters = [...document.querySelectorAll(".filter")];
+// Generate possible image paths.
+// Supports files such as:
+// images/whi-pic1.jpg
+// images/whi pic1.jpg
+// whi-pic1.jpg
+// whi pic1.jpg
+function getImageCandidates(imageName) {
+    const number = imageName.replace("whi-pic", "");
+    const names = [
+        `whi-pic${number}`,
+        `whi pic${number}`,
+        `whi_pic${number}`
+    ];
 
-let visibleProjects = [...projects];
-let currentIndex = 0;
+    const extensions = ["jpg", "jpeg", "png", "webp"];
+    const paths = [];
 
-function renderProjects(filter = "all") {
-  if (!projectGrid) return;
+    names.forEach((name) => {
+        extensions.forEach((extension) => {
+            paths.push(`images/${name}.${extension}`);
+            paths.push(`${name}.${extension}`);
+        });
+    });
 
-  visibleProjects = projects.filter((project) => {
-    return filter === "all" || project.category === filter;
-  });
+    return paths;
+}
 
-  projectGrid.replaceChildren();
-
-  visibleProjects.forEach((project) => {
-    const card = document.createElement("button");
-
-    card.type = "button";
+function createProjectCard(project, index) {
+    const card = document.createElement("article");
     card.className = "project-card";
-    card.setAttribute("aria-label", `View ${project.title}`);
+    card.dataset.category = project.category;
 
-    const imageWrap = document.createElement("div");
-    imageWrap.className = "project-image-wrap";
+    const image = document.createElement("img");
+    image.src = getImageCandidates(project.image)[0];
+    image.alt = project.title;
+    image.loading = "lazy";
 
-    const img = document.createElement("img");
-    img.alt = project.title;
-    img.loading = "lazy";
-    img.decoding = "async";
+    const candidates = getImageCandidates(project.image);
+    let candidateIndex = 0;
 
-    setImageFallback(img, project.image);
+    image.addEventListener("error", () => {
+        candidateIndex++;
 
-    imageWrap.appendChild(img);
+        if (candidateIndex < candidates.length) {
+            image.src = candidates[candidateIndex];
+        } else {
+            image.onerror = null;
+            image.alt = `${project.title} image unavailable`;
+            image.style.display = "none";
+            card.classList.add("image-unavailable");
+        }
+    });
 
     const info = document.createElement("div");
     info.className = "project-info";
 
-    const textGroup = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = project.title;
 
-    const label = document.createElement("small");
-    label.textContent = project.label;
+    const category = document.createElement("p");
+    category.className = "project-category";
+    category.textContent = project.category.replace(/^\w/, (letter) =>
+        letter.toUpperCase()
+    );
 
-    const title = document.createElement("strong");
-    title.textContent = project.title;
+    info.appendChild(heading);
+    info.appendChild(category);
 
-    textGroup.append(label, title);
+    card.appendChild(image);
+    card.appendChild(info);
 
-    const arrow = document.createElement("span");
-    arrow.className = "project-arrow";
-    arrow.textContent = "↗";
-    arrow.setAttribute("aria-hidden", "true");
+    card.addEventListener("click", () => {
+        openLightbox(index);
+    });
 
-    info.append(textGroup, arrow);
-    card.append(imageWrap, info);
+    card.style.cursor = "pointer";
 
-    card.addEventListener("click", () => openLightbox(card));
-
-    projectGrid.appendChild(card);
-  });
+    return card;
 }
 
-filters.forEach((button) => {
-  button.addEventListener("click", () => {
-    filters.forEach((filter) => filter.classList.remove("active"));
+function renderProjects(filter = "all") {
+    if (!projectGrid) {
+        return;
+    }
 
-    button.classList.add("active");
+    projectGrid.innerHTML = "";
 
-    renderProjects(button.dataset.filter || "all");
-  });
+    projects.forEach((project, index) => {
+        if (filter !== "all" && project.category !== filter) {
+            return;
+        }
+
+        const card = createProjectCard(project, index);
+        projectGrid.appendChild(card);
+    });
+}
+
+renderProjects();
+
+// Gallery Filters
+const filterButtons = document.querySelectorAll(".filter");
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach((item) => {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        const filter = button.dataset.filter || "all";
+        renderProjects(filter);
+    });
 });
 
+// Lightbox
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxTitle = document.getElementById("lightboxTitle");
 const lightboxCount = document.getElementById("lightboxCount");
-const closeButton = document.getElementById("lightboxClose");
-const previousButton = document.getElementById("lightboxPrev");
-const nextButton = document.getElementById("lightboxNext");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
 
-function showProject(index) {
-  if (!visibleProjects.length || !lightboxImage) return;
+let currentProjectIndex = 0;
 
-  currentIndex =
-    (index + visibleProjects.length) % visibleProjects.length;
+function openLightbox(index) {
+    if (!lightbox || !lightboxImage) {
+        return;
+    }
 
-  const project = visibleProjects[currentIndex];
+    currentProjectIndex = index;
+    updateLightbox();
 
-  setImageFallback(lightboxImage, project.image);
-
-  if (lightboxTitle) {
-    lightboxTitle.textContent = project.title;
-  }
-
-  if (lightboxCount) {
-    lightboxCount.textContent =
-      `PROJECT ${String(currentIndex + 1).padStart(2, "0")} / ` +
-      `${String(visibleProjects.length).padStart(2, "0")}`;
-  }
-}
-
-function openLightbox(card) {
-  if (!lightbox || !projectGrid) return;
-
-  const cards = [...projectGrid.querySelectorAll(".project-card")];
-  const index = cards.indexOf(card);
-
-  if (index < 0) return;
-
-  showProject(index);
-
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-
-  document.body.classList.add("no-scroll");
-
-  if (closeButton) {
-    closeButton.focus();
-  }
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
 }
 
 function closeLightbox() {
-  if (!lightbox) return;
+    if (!lightbox) {
+        return;
+    }
 
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-
-  document.body.classList.remove("no-scroll");
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
 }
 
-if (closeButton) {
-  closeButton.addEventListener("click", closeLightbox);
+function updateLightbox() {
+    if (!lightboxImage || !projects.length) {
+        return;
+    }
+
+    const project = projects[currentProjectIndex];
+    const candidates = getImageCandidates(project.image);
+
+    lightboxImage.onerror = null;
+    lightboxImage.src = candidates[0];
+    lightboxImage.alt = project.title;
+
+    let candidateIndex = 0;
+
+    lightboxImage.onerror = () => {
+        candidateIndex++;
+
+        if (candidateIndex < candidates.length) {
+            lightboxImage.src = candidates[candidateIndex];
+        } else {
+            lightboxImage.onerror = null;
+        }
+    };
+
+    if (lightboxTitle) {
+        lightboxTitle.textContent = project.title;
+    }
+
+    if (lightboxCount) {
+        lightboxCount.textContent =
+            `${currentProjectIndex + 1} / ${projects.length}`;
+    }
 }
 
-if (previousButton) {
-  previousButton.addEventListener("click", () => {
-    showProject(currentIndex - 1);
-  });
+function showPreviousProject() {
+    currentProjectIndex =
+        (currentProjectIndex - 1 + projects.length) % projects.length;
+
+    updateLightbox();
 }
 
-if (nextButton) {
-  nextButton.addEventListener("click", () => {
-    showProject(currentIndex + 1);
-  });
+function showNextProject() {
+    currentProjectIndex =
+        (currentProjectIndex + 1) % projects.length;
+
+    updateLightbox();
+}
+
+if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+}
+
+if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", showPreviousProject);
+}
+
+if (lightboxNext) {
+    lightboxNext.addEventListener("click", showNextProject);
 }
 
 if (lightbox) {
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  });
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
 }
 
 document.addEventListener("keydown", (event) => {
-  if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (!lightbox || !lightbox.classList.contains("active")) {
+        return;
+    }
 
-  if (event.key === "Escape") closeLightbox();
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
 
-  if (event.key === "ArrowLeft") {
-    showProject(currentIndex - 1);
-  }
+    if (event.key === "ArrowLeft") {
+        showPreviousProject();
+    }
 
-  if (event.key === "ArrowRight") {
-    showProject(currentIndex + 1);
-  }
+    if (event.key === "ArrowRight") {
+        showNextProject();
+    }
 });
 
+// Quote Request Form - EmailJS
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 
-if (contactForm && formStatus) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const service = document.getElementById("service").value;
-    const message = document.getElementById("message").value.trim();
-
-    if (!name || !phone || !service) {
-      formStatus.textContent =
-        "Please enter your name, phone number, and select a service.";
-      return;
+function showFormStatus(message, type) {
+    if (!formStatus) {
+        return;
     }
 
-    const subject = encodeURIComponent(
-      `Renovation quote request - ${service}`
-    );
-
-    const body = encodeURIComponent(
-      `Hello Wang Home Renovations Inc.,\n\n` +
-      `I would like to request a renovation quote.\n\n` +
-      `Name: ${name}\n` +
-      `Phone: ${phone}\n` +
-      `Email: ${email || "Not provided"}\n` +
-      `Service: ${service}\n` +
-      `Project details: ${message || "Not provided"}\n\n` +
-      `Thank you.`
-    );
-
-    formStatus.textContent =
-      "Your email application will open. Please enter the company's email address before sending.";
-
-    window.location.href =
-      `mailto:?subject=${subject}&body=${body}`;
-  });
+    formStatus.textContent = message;
+    formStatus.className = `form-status ${type}`;
+    formStatus.setAttribute("role", "status");
 }
 
-renderProjects();
+if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (typeof emailjs === "undefined") {
+            showFormStatus(
+                "Email service could not load. Please refresh the page and try again.",
+                "error"
+            );
+            return;
+        }
+
+        if (
+            !EMAILJS_PUBLIC_KEY ||
+            !EMAILJS_SERVICE_ID ||
+            !EMAILJS_TEMPLATE_ID ||
+            EMAILJS_TEMPLATE_ID === "YOUR_ACTUAL_TEMPLATE_ID"
+        ) {
+            showFormStatus(
+                "Email service is not configured yet. Please check your EmailJS settings.",
+                "error"
+            );
+            return;
+        }
+
+        const name = document.getElementById("name")?.value.trim() || "";
+        const phone = document.getElementById("phone")?.value.trim() || "";
+        const email = document.getElementById("email")?.value.trim() || "";
+        const service = document.getElementById("service")?.value || "";
+        const message =
+            document.getElementById("message")?.value.trim() || "";
+
+        if (!name || !phone || !service) {
+            showFormStatus(
+                "Please fill in your name, phone number, and requested service.",
+                "error"
+            );
+            return;
+        }
+
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
+        const originalButtonText = submitButton
+            ? (submitButton.tagName === "INPUT"
+                ? submitButton.value
+                : submitButton.textContent)
+            : "";
+
+        if (submitButton) {
+            submitButton.disabled = true;
+
+            if (submitButton.tagName === "INPUT") {
+                submitButton.value = "Sending...";
+            } else {
+                submitButton.textContent = "Sending...";
+            }
+        }
+
+        showFormStatus(
+            "Sending your quote request. Please wait...",
+            "sending"
+        );
+
+        try {
+            await emailjs.send(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                {
+                    name: name,
+                    phone: phone,
+                    email: email || "Not provided",
+                    service: service,
+                    message: message || "Not provided"
+                }
+            );
+
+            showFormStatus(
+                "Your quote request has been sent successfully! We will contact you soon.",
+                "success"
+            );
+
+            contactForm.reset();
+        } catch (error) {
+            console.error("EmailJS error:", error);
+
+            showFormStatus(
+                "We could not send your request. Please try again later or contact us by phone.",
+                "error"
+            );
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+
+                if (submitButton.tagName === "INPUT") {
+                    submitButton.value = originalButtonText;
+                } else {
+                    submitButton.textContent = originalButtonText;
+                }
+            }
+        }
+    });
+}

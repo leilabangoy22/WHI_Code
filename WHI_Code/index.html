@@ -1,429 +1,717 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1b38">
-  <meta name="description" content="Wang Home Renovations Inc. in Stoney Creek, Ontario. Residential and commercial renovations, kitchens, bathrooms, basements and more.">
-  <title>Wang Home Renovations Inc. | Built With Care</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1b38">
+    <meta name="description" content="Wang Home Renovations Inc. in Stoney Creek, Ontario. Residential and commercial renovations, kitchens, bathrooms, basements and more.">
+
+    <title>Wang Home Renovations Inc. | Built With Care</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js" defer></script>
 </head>
+
 <body id="home">
 
-  <div class="top-strip">
-    <div class="top-inner">
-      <span>Stoney Creek, Ontario, Canada</span>
-      <div class="top-phones">
-        <a href="tel:6474097366">647-409-7366</a>
-        <span class="separator">|</span>
-        <a href="tel:6478717366">647-871-7366</a>
-      </div>
+    <div class="top-strip">
+        <div class="top-inner">
+            <span>Stoney Creek, Ontario, Canada</span>
+
+            <div class="top-phones">
+                <a href="tel:6474097366">647-409-7366</a>
+                <span class="separator">|</span>
+                <a href="tel:6478717366">647-871-7366</a>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="#home" aria-label="Wang Home Renovations home">
-        <img
-          class="header-logo"
-          src="assets/whi logo2.png"
-          data-file="whi logo2"
-          alt="WHRI logo"
-        >
-        <span class="brand-copy">
-          <strong>WANG HOME RENOVATIONS</strong>
-          <small>INC. · BUILT WITH CARE</small>
-        </span>
-      </a>
+    <header class="site-header">
+        <div class="nav-wrap">
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false"
-        aria-controls="mainNav">
-        <span></span><span></span><span></span>
-      </button>
+            <a class="brand" href="#home" aria-label="Wang Home Renovations home">
+                <img
+                    class="header-logo"
+                    src="assets/whi logo2.png"
+                    data-file="whi logo2"
+                    alt="WHRI logo"
+                >
 
-      <nav class="main-nav" id="mainNav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a class="nav-cta" href="#contact">Get a Quote ↗</a>
-      </nav>
-    </div>
-  </header>
+                <span class="brand-copy">
+                    <strong>WANG HOME RENOVATIONS</strong>
+                    <small>INC. · BUILT WITH CARE</small>
+                </span>
+            </a>
 
-  <main>
-    <section class="hero">
-      <img
-        class="hero-image"
-        src="assets/whi-pic8.png"
-        data-file="whi-pic8"
-        alt="Interior renovation project by Wang Home Renovations"
-        fetchpriority="high"
-      >
-      <div class="hero-overlay"></div>
-
-      <div class="container hero-content">
-        <p class="eyebrow light-eyebrow">WANG HOME RENOVATIONS INC.</p>
-        <h1>Renovate your home.<br>Build a <em>better space.</em></h1>
-        <p class="hero-text">
-          Thoughtful renovations. Quality craftsmanship.
-          Spaces designed around your needs, your lifestyle, and your vision.
-        </p>
-
-        <div class="hero-actions">
-          <a class="button button-gold" href="#contact">Start Your Project ↗</a>
-          <a class="text-link light-link" href="#projects">Explore Our Projects <span>→</span></a>
-        </div>
-
-        <div class="hero-note">Residential &amp; Commercial Renovations</div>
-      </div>
-
-      <span class="hero-side-label">BUILT WITH CARE · STONEY CREEK, ONTARIO</span>
-    </section>
-
-    <section class="trust-band">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <span class="trust-number">17<span>+</span></span>
-          <span>Years of Experience</span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon">◇</span>
-          <span>Quality Workmanship</span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon">⌂</span>
-          <span>Residential &amp; Commercial</span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon">✓</span>
-          <span>Licensed &amp; Fully Insured</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-        <div class="about-visual">
-          <div class="about-photo-frame">
-            <img
-              src="assets/whi-pic4.png"
-              data-file="whi-pic4"
-              alt="Renovated interior with custom archway"
-              loading="lazy"
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="mainNav"
             >
-          </div>
-          <div class="experience-card">
-            <strong>17</strong>
-            <span>Years of<br>Experience</span>
-          </div>
-          <p class="image-caption">CRAFTSMANSHIP · QUALITY · CARE</p>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a class="nav-cta" href="#contact">Get a Quote ↗</a>
+            </nav>
+
         </div>
+    </header>
 
-        <div class="about-copy">
-          <p class="eyebrow">GET TO KNOW US</p>
-          <h2>Trusted renovation experts.<br><em>Built around you.</em></h2>
+    <main>
 
-          <p>
-            Wang Home Renovations Inc. is a renovation and construction
-            company based in Stoney Creek, Ontario, Canada, with 17 years
-            of industry experience.
-          </p>
-          <p>
-            We specialize in residential and commercial renovation projects,
-            providing quality workmanship, professional project management,
-            and reliable renovation solutions tailored to our clients' needs.
-          </p>
-          <p>
-            From kitchen and bathroom renovations to basement finishing,
-            home additions, flooring, painting, drywall, general contracting,
-            underpinning, demolition, footing, and foundation work, we help
-            make your renovation goals a reality.
-          </p>
-          <p>
-            We believe every space has the potential to become something
-            exceptional. Our commitment is to create functional, beautiful,
-            and comfortable environments while maintaining high standards
-            of quality and attention to detail.
-          </p>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <img
+                class="hero-image"
+                src="assets/whi-pic8.png"
+                data-file="whi-pic8"
+                alt="Interior renovation project by Wang Home Renovations"
+                fetchpriority="high"
+            >
 
-          <a class="text-link dark-link" href="#services">Discover Our Services <span>→</span></a>
+            <div class="hero-overlay"></div>
 
-          <div class="signature-line">
-            <span class="signature-mark">W</span>
-            <div>
-              <strong>WANG HOME RENOVATIONS INC.</strong>
-              <small>INC. · BUILT WITH CARE</small>
+            <div class="container hero-content">
+                <p class="eyebrow light-eyebrow">
+                    WANG HOME RENOVATIONS INC.
+                </p>
+
+                <h1>
+                    Renovate your home.<br>
+                    Build a <em>better space.</em>
+                </h1>
+
+                <p class="hero-text">
+                    Thoughtful renovations. Quality craftsmanship.
+                    Spaces designed around your needs, your lifestyle,
+                    and your vision.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-gold" href="#contact">
+                        Start Your Project ↗
+                    </a>
+
+                    <a class="text-link light-link" href="#projects">
+                        Explore Our Projects <span>→</span>
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    Residential &amp; Commercial Renovations
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section services-section" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">WHAT WE DO</p>
-            <h2>Renovation services<br><em>for every space.</em></h2>
-          </div>
-          <p class="section-intro">
-            From refreshing a single room to transforming an entire property,
-            we provide renovation solutions built around your needs.
-          </p>
-        </div>
+            <span class="hero-side-label">
+                BUILT WITH CARE · STONEY CREEK, ONTARIO
+            </span>
+        </section>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-number">01</span>
-            <div class="service-symbol">⌂</div>
-            <h3>Kitchens &amp; Bathrooms</h3>
-            <p>Make everyday spaces more practical, welcoming, and beautifully finished.</p>
-            <a href="#contact">Discuss your project ↗</a>
-          </article>
+        <!-- TRUST BAND -->
+        <section class="trust-band">
+            <div class="container trust-grid">
 
-          <article class="service-card">
-            <span class="service-number">02</span>
-            <div class="service-symbol">▧</div>
-            <h3>Basements &amp; Additions</h3>
-            <p>Make more room for living with thoughtful layouts and functional spaces.</p>
-            <a href="#contact">Discuss your project ↗</a>
-          </article>
+                <div class="trust-item">
+                    <span class="trust-number">17<span>+</span></span>
+                    <span>Years of Experience</span>
+                </div>
 
-          <article class="service-card">
-            <span class="service-number">03</span>
-            <div class="service-symbol">◇</div>
-            <h3>Flooring &amp; Painting</h3>
-            <p>Refresh your interiors with carefully finished surfaces and details.</p>
-            <a href="#contact">Discuss your project ↗</a>
-          </article>
+                <div class="trust-item">
+                    <span class="trust-icon">◇</span>
+                    <span>Quality Workmanship</span>
+                </div>
 
-          <article class="service-card">
-            <span class="service-number">04</span>
-            <div class="service-symbol">⌘</div>
-            <h3>Foundations &amp; Contracting</h3>
-            <p>Demolition, underpinning, drywall, footing, foundation, and general contracting.</p>
-            <a href="#contact">Discuss your project ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
+                <div class="trust-item">
+                    <span class="trust-icon">⌂</span>
+                    <span>Residential &amp; Commercial</span>
+                </div>
 
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="section-heading project-heading">
-          <div>
-            <p class="eyebrow">OUR WORK</p>
-            <h2>Projects built<br><em>with care.</em></h2>
-            <p class="section-intro">
-              Explore our renovation work and discover ideas for your own space.
-            </p>
-          </div>
-          <a class="button button-navy" href="#contact">Plan Your Renovation ↗</a>
-        </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    <span>Licensed &amp; Fully Insured</span>
+                </div>
 
-        <div class="project-filters" aria-label="Filter projects">
-          <button class="filter active" type="button" data-filter="all">All Projects</button>
-          <button class="filter" type="button" data-filter="living">Living Spaces</button>
-          <button class="filter" type="button" data-filter="details">Renovation Details</button>
-        </div>
-
-        <div class="project-grid" id="projectGrid"></div>
-      </div>
-    </section>
-
-    <section class="process-section">
-      <div class="container process-grid">
-        <div>
-          <p class="eyebrow light-eyebrow">A STRAIGHTFORWARD PROCESS</p>
-          <h2>Your project.<br><em>Our commitment.</em></h2>
-          <p>
-            Every renovation starts with understanding your ideas.
-            We work to provide clear communication, dependable service,
-            and attention to detail from start to finish.
-          </p>
-          <a class="button button-gold" href="#contact">Let's Talk About Your Project ↗</a>
-        </div>
-
-        <div class="process-steps">
-          <article>
-            <span>01</span>
-            <div>
-              <h3>Share Your Vision</h3>
-              <p>Tell us about your space, your goals, and what you want to achieve.</p>
             </div>
-          </article>
-          <article>
-            <span>02</span>
-            <div>
-              <h3>Plan the Work</h3>
-              <p>Discuss your renovation needs, priorities, and project requirements.</p>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section about-section" id="about">
+            <div class="container about-grid">
+
+                <div class="about-visual">
+                    <div class="about-photo-frame">
+                        <img
+                            src="assets/whi-pic4.png"
+                            data-file="whi-pic4"
+                            alt="Renovated interior with custom archway"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="experience-card">
+                        <strong>17</strong>
+                        <span>Years of<br>Experience</span>
+                    </div>
+
+                    <p class="image-caption">
+                        CRAFTSMANSHIP · QUALITY · CARE
+                    </p>
+                </div>
+
+                <div class="about-copy">
+                    <p class="eyebrow">GET TO KNOW US</p>
+
+                    <h2>
+                        Trusted renovation experts.<br>
+                        <em>Built around you.</em>
+                    </h2>
+
+                    <p>
+                        Wang Home Renovations Inc. is a renovation and
+                        construction company based in Stoney Creek,
+                        Ontario, Canada, with 17 years of industry
+                        experience.
+                    </p>
+
+                    <p>
+                        We specialize in residential and commercial
+                        renovation projects, providing quality workmanship,
+                        professional project management, and reliable
+                        renovation solutions tailored to our clients' needs.
+                    </p>
+
+                    <p>
+                        From kitchen and bathroom renovations to basement
+                        finishing, home additions, flooring, painting,
+                        drywall, general contracting, underpinning,
+                        demolition, footing, and foundation work, we help
+                        make your renovation goals a reality.
+                    </p>
+
+                    <p>
+                        We believe every space has the potential to become
+                        something exceptional. Our commitment is to create
+                        functional, beautiful, and comfortable environments
+                        while maintaining high standards of quality and
+                        attention to detail.
+                    </p>
+
+                    <a class="text-link dark-link" href="#services">
+                        Discover Our Services <span>→</span>
+                    </a>
+
+                    <div class="signature-line">
+                        <span class="signature-mark">W</span>
+
+                        <div>
+                            <strong>WANG HOME RENOVATIONS INC.</strong>
+                            <small>INC. · BUILT WITH CARE</small>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-          </article>
-          <article>
-            <span>03</span>
-            <div>
-              <h3>Bring It to Life</h3>
-              <p>Move forward with care, quality workmanship, and professional project management.</p>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="section services-section" id="services">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">WHAT WE DO</p>
+                        <h2>
+                            Renovation services<br>
+                            <em>for every space.</em>
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        From refreshing a single room to transforming
+                        an entire property, we provide renovation
+                        solutions built around your needs.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <span class="service-number">01</span>
+                        <div class="service-symbol">⌂</div>
+                        <h3>Kitchens &amp; Bathrooms</h3>
+                        <p>
+                            Make everyday spaces more practical,
+                            welcoming, and beautifully finished.
+                        </p>
+                        <a href="#contact">Discuss your project ↗</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">02</span>
+                        <div class="service-symbol">▧</div>
+                        <h3>Basements &amp; Additions</h3>
+                        <p>
+                            Make more room for living with thoughtful
+                            layouts and functional spaces.
+                        </p>
+                        <a href="#contact">Discuss your project ↗</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">03</span>
+                        <div class="service-symbol">◇</div>
+                        <h3>Flooring &amp; Painting</h3>
+                        <p>
+                            Refresh your interiors with carefully
+                            finished surfaces and details.
+                        </p>
+                        <a href="#contact">Discuss your project ↗</a>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-number">04</span>
+                        <div class="service-symbol">⌘</div>
+                        <h3>Foundations &amp; Contracting</h3>
+                        <p>
+                            Demolition, underpinning, drywall, footing,
+                            foundation, and general contracting.
+                        </p>
+                        <a href="#contact">Discuss your project ↗</a>
+                    </article>
+
+                </div>
             </div>
-          </article>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="section projects-section" id="projects">
+            <div class="container">
+
+                <div class="section-heading project-heading">
+                    <div>
+                        <p class="eyebrow">OUR WORK</p>
+                        <h2>
+                            Projects built<br>
+                            <em>with care.</em>
+                        </h2>
+                        <p class="section-intro">
+                            Explore our renovation work and discover
+                            ideas for your own space.
+                        </p>
+                    </div>
+
+                    <a class="button button-navy" href="#contact">
+                        Plan Your Renovation ↗
+                    </a>
+                </div>
+
+                <!-- Filters match the categories in script.js -->
+                <div class="project-filters" aria-label="Filter projects">
+                    <button
+                        class="filter active"
+                        type="button"
+                        data-filter="all"
+                        aria-pressed="true"
+                    >
+                        All Projects
+                    </button>
+
+                    <button
+                        class="filter"
+                        type="button"
+                        data-filter="kitchen"
+                        aria-pressed="false"
+                    >
+                        Kitchens
+                    </button>
+
+                    <button
+                        class="filter"
+                        type="button"
+                        data-filter="bathroom"
+                        aria-pressed="false"
+                    >
+                        Bathrooms
+                    </button>
+
+                    <button
+                        class="filter"
+                        type="button"
+                        data-filter="basement"
+                        aria-pressed="false"
+                    >
+                        Basements
+                    </button>
+
+                    <button
+                        class="filter"
+                        type="button"
+                        data-filter="flooring"
+                        aria-pressed="false"
+                    >
+                        Flooring
+                    </button>
+
+                    <button
+                        class="filter"
+                        type="button"
+                        data-filter="renovation"
+                        aria-pressed="false"
+                    >
+                        Renovations
+                    </button>
+
+                    <button
+                        class="filter"
+                        type="button"
+                        data-filter="construction"
+                        aria-pressed="false"
+                    >
+                        Construction
+                    </button>
+                </div>
+
+                <div class="project-grid" id="projectGrid"></div>
+
+            </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section class="process-section">
+            <div class="container process-grid">
+
+                <div>
+                    <p class="eyebrow light-eyebrow">
+                        A STRAIGHTFORWARD PROCESS
+                    </p>
+
+                    <h2>
+                        Your project.<br>
+                        <em>Our commitment.</em>
+                    </h2>
+
+                    <p>
+                        Every renovation starts with understanding
+                        your ideas. We work to provide clear communication,
+                        dependable service, and attention to detail
+                        from start to finish.
+                    </p>
+
+                    <a class="button button-gold" href="#contact">
+                        Let's Talk About Your Project ↗
+                    </a>
+                </div>
+
+                <div class="process-steps">
+
+                    <article>
+                        <span>01</span>
+                        <div>
+                            <h3>Share Your Vision</h3>
+                            <p>
+                                Tell us about your space, your goals,
+                                and what you want to achieve.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article>
+                        <span>02</span>
+                        <div>
+                            <h3>Plan the Work</h3>
+                            <p>
+                                Discuss your renovation needs,
+                                priorities, and project requirements.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article>
+                        <span>03</span>
+                        <div>
+                            <h3>Bring It to Life</h3>
+                            <p>
+                                Move forward with care, quality workmanship,
+                                and professional project management.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- QUOTE BANNER -->
+        <section class="quote-banner">
+            <div class="container quote-inner">
+
+                <div>
+                    <p class="eyebrow">YOUR NEXT PROJECT STARTS HERE</p>
+                    <h2>
+                        Ready to transform<br>
+                        <em>your space?</em>
+                    </h2>
+                </div>
+
+                <a class="button button-gold" href="#contact">
+                    Request a Quote ↗
+                </a>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
+            <div class="container contact-grid">
+
+                <div class="contact-copy">
+                    <p class="eyebrow">GET IN TOUCH</p>
+
+                    <h2>
+                        Let's talk about<br>
+                        <em>your renovation.</em>
+                    </h2>
+
+                    <p>
+                        Have a project in mind? Contact us to discuss
+                        your renovation requirements and arrange the
+                        next steps.
+                    </p>
+
+                    <div class="contact-detail">
+                        <span class="detail-label">OUR LOCATION</span>
+                        <p>
+                            8 Ackland St.<br>
+                            Stoney Creek, Ontario<br>
+                            L8J 1H7, Canada
+                        </p>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span class="detail-label">CALL US</span>
+                        <p>
+                            <a href="tel:6474097366">647-409-7366</a><br>
+                            <a href="tel:6478717366">647-871-7366</a>
+                        </p>
+                    </div>
+
+                    <div class="insured-note">
+                        <span>✓</span>
+                        <div>
+                            <strong>Licensed &amp; Fully Insured</strong>
+                            <p>
+                                Committed to professional service
+                                and quality workmanship.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EmailJS Quote Form -->
+                <form class="contact-form" id="contactForm">
+                    <p class="eyebrow">START A CONVERSATION</p>
+                    <h3>Request a Quote</h3>
+
+                    <p class="form-intro">
+                        Tell us a little about your project.
+                    </p>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="name">Your Name *</label>
+                            <input
+                                id="name"
+                                name="name"
+                                type="text"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="phone">Phone Number *</label>
+                            <input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <label for="email">Email Address</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                    >
+
+                    <label for="service">Service Needed *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Choose a service</option>
+                        <option value="Kitchens & Bathrooms">
+                            Kitchens &amp; Bathrooms
+                        </option>
+                        <option value="Basements & Additions">
+                            Basements &amp; Additions
+                        </option>
+                        <option value="Flooring & Painting">
+                            Flooring &amp; Painting
+                        </option>
+                        <option value="Drywall & General Contracting">
+                            Drywall &amp; General Contracting
+                        </option>
+                        <option value="Underpinning, Demolition & Foundations">
+                            Underpinning, Demolition &amp; Foundations
+                        </option>
+                        <option value="Residential Renovation">
+                            Residential Renovation
+                        </option>
+                        <option value="Commercial Renovation">
+                            Commercial Renovation
+                        </option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="message">Project Details</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        placeholder="Tell us about your renovation..."
+                    ></textarea>
+
+                    <button
+                        class="button button-navy form-submit"
+                        type="submit"
+                    >
+                        Prepare Quote Request ↗
+                    </button>
+
+                    <p
+                        class="form-status"
+                        id="formStatus"
+                        aria-live="polite"
+                    ></p>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <img
+                    src="assets/whi logo1.png"
+                    data-file="whi logo1"
+                    alt="WHRI logo"
+                    loading="lazy"
+                >
+
+                <p>
+                    Renovation solutions shaped around your space,
+                    your needs, and your vision.
+                </p>
+
+                <span class="footer-insured">
+                    LICENSED &amp; FULLY INSURED
+                </span>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="#about">About Us</a>
+                <a href="#services">Our Services</a>
+                <a href="#projects">Our Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <a href="#services">Kitchens &amp; Bathrooms</a>
+                <a href="#services">Basements &amp; Additions</a>
+                <a href="#services">Flooring &amp; Painting</a>
+                <a href="#services">Foundations &amp; Contracting</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Get in Touch</h3>
+                <p>
+                    8 Ackland St.<br>
+                    Stoney Creek, Ontario<br>
+                    L8J 1H7, Canada
+                </p>
+                <a href="tel:6474097366">647-409-7366</a>
+                <a href="tel:6478717366">647-871-7366</a>
+            </div>
+
         </div>
-      </div>
-    </section>
 
-    <section class="quote-banner">
-      <div class="container quote-inner">
-        <div>
-          <p class="eyebrow">YOUR NEXT PROJECT STARTS HERE</p>
-          <h2>Ready to transform<br><em>your space?</em></h2>
+        <div class="container footer-bottom">
+            <span>
+                © <span id="year"></span> Wang Home Renovations Inc.
+            </span>
+            <a href="#home">Back to Top ↑</a>
         </div>
-        <a class="button button-gold" href="#contact">Request a Quote ↗</a>
-      </div>
-    </section>
+    </footer>
 
-    <section class="section contact-section" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy">
-          <p class="eyebrow">GET IN TOUCH</p>
-          <h2>Let's talk about<br><em>your renovation.</em></h2>
-          <p>
-            Have a project in mind? Contact us to discuss your renovation
-            requirements and arrange the next steps.
-          </p>
+    <!-- PROJECT LIGHTBOX -->
+    <div
+        class="lightbox"
+        id="lightbox"
+        aria-hidden="true"
+        role="dialog"
+        aria-label="Project image viewer"
+    >
+        <button
+            class="lightbox-close"
+            id="lightboxClose"
+            type="button"
+            aria-label="Close image viewer"
+        >×</button>
 
-          <div class="contact-detail">
-            <span class="detail-label">OUR LOCATION</span>
-            <p>8 Ackland St.<br>Stoney Creek, Ontario<br>L8J 1H7, Canada</p>
-          </div>
+        <button
+            class="lightbox-arrow"
+            id="lightboxPrev"
+            type="button"
+            aria-label="Previous project"
+        >‹</button>
 
-          <div class="contact-detail">
-            <span class="detail-label">CALL US</span>
-            <p>
-              <a href="tel:6474097366">647-409-7366</a><br>
-              <a href="tel:6478717366">647-871-7366</a>
-            </p>
-          </div>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="">
 
-          <div class="insured-note">
-            <span>✓</span>
-            <div>
-              <strong>Licensed &amp; Fully Insured</strong>
-              <p>Committed to professional service and quality workmanship.</p>
+            <div class="lightbox-caption">
+                <strong id="lightboxTitle"></strong>
+                <span id="lightboxCount"></span>
             </div>
-          </div>
         </div>
 
-        <form class="contact-form" id="contactForm">
-          <p class="eyebrow">START A CONVERSATION</p>
-          <h3>Request a Quote</h3>
-          <p class="form-intro">Tell us a little about your project.</p>
-
-          <div class="form-row">
-            <div>
-              <label for="name">Your Name *</label>
-              <input id="name" name="name" autocomplete="name" required>
-            </div>
-            <div>
-              <label for="phone">Phone Number *</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
-            </div>
-          </div>
-
-          <label for="email">Email Address</label>
-          <input id="email" name="email" type="email" autocomplete="email">
-
-          <label for="service">Service Needed *</label>
-          <select id="service" name="service" required>
-            <option value="">Choose a service</option>
-            <option>Kitchens &amp; Bathrooms</option>
-            <option>Basements &amp; Additions</option>
-            <option>Flooring &amp; Painting</option>
-            <option>Drywall &amp; General Contracting</option>
-            <option>Underpinning, Demolition &amp; Foundations</option>
-            <option>Residential Renovation</option>
-            <option>Commercial Renovation</option>
-            <option>Other</option>
-          </select>
-
-          <label for="message">Project Details</label>
-          <textarea id="message" name="message" rows="4"
-            placeholder="Tell us about your renovation..."></textarea>
-
-          <button class="button button-navy form-submit" type="submit">
-            Prepare Quote Request ↗
-          </button>
-          <p class="form-status" id="formStatus" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <img
-          src="assets/whi logo1.png"
-          data-file="whi logo1"
-          alt="WHRI logo"
-          loading="lazy"
-        >
-        <p>
-          Renovation solutions shaped around your space,
-          your needs, and your vision.
-        </p>
-        <span class="footer-insured">LICENSED &amp; FULLY INSURED</span>
-      </div>
-
-      <div class="footer-column">
-        <h3>Explore</h3>
-        <a href="#about">About Us</a>
-        <a href="#services">Our Services</a>
-        <a href="#projects">Our Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <div class="footer-column">
-        <h3>Our Services</h3>
-        <a href="#services">Kitchens &amp; Bathrooms</a>
-        <a href="#services">Basements &amp; Additions</a>
-        <a href="#services">Flooring &amp; Painting</a>
-        <a href="#services">Foundations &amp; Contracting</a>
-      </div>
-
-      <div class="footer-column">
-        <h3>Get in Touch</h3>
-        <p>8 Ackland St.<br>Stoney Creek, Ontario<br>L8J 1H7, Canada</p>
-        <a href="tel:6474097366">647-409-7366</a>
-        <a href="tel:6478717366">647-871-7366</a>
-      </div>
+        <button
+            class="lightbox-arrow"
+            id="lightboxNext"
+            type="button"
+            aria-label="Next project"
+        >›</button>
     </div>
-
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> Wang Home Renovations Inc.</span>
-      <a href="#home">Back to Top ↑</a>
-    </div>
-  </footer>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog"
-    aria-label="Project image viewer">
-    <button class="lightbox-close" id="lightboxClose"
-      type="button" aria-label="Close image viewer">×</button>
-    <button class="lightbox-arrow" id="lightboxPrev"
-      type="button" aria-label="Previous project">‹</button>
-
-    <div class="lightbox-content">
-      <img id="lightboxImage" src="" alt="">
-      <div class="lightbox-caption">
-        <strong id="lightboxTitle"></strong>
-        <span id="lightboxCount"></span>
-      </div>
-    </div>
-
-    <button class="lightbox-arrow" id="lightboxNext"
-      type="button" aria-label="Next project">›</button>
-  </div>
 
 </body>
 </html>
